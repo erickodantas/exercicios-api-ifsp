@@ -1,0 +1,9 @@
+pra começar, usei herança criando três classes mães abstratas: Cliente, Conta e ProdutoInvestimento. fazer isso evitou repetição de código. os atributos comuns tipo o nome do cliente ou o saldo da conta, ficam todos na classe mãe. as classes filhas só precisam se preocupar com o que é exclusivo delas, como o CPF ou a matemática da taxa.
+
+pra estruturar bem e seguir os requisitos de ter interface, criei a interface Rentavel. ela define o contrato de que qualquer coisa rentável no sistema precisa saber simular um rendimento. a classe Conta assina esse contrato e repassa a obrigação de resolver a matemática pras contas filhas.
+
+quando o sistema vai fazer o cálculo, ele não precisa fazer um monte de validações pra descobrir o tipo da conta. ele simplesmente chama o método da interface, e cada conta filha executa a sua própria regra de cálculo.
+
+sobre a conta de investimento automático, fiz ela receber a lista do catálogo inteiro de produtos da corretora. na hora de simular, ela divide o saldo igualmente entre todos os produtos disponíveis. isso resolve bem a regra do enunciado que pede pro saldo ser automaticamente investido.
+
+por fim, tinha a regra obrigando o cliente a ter pelo menos uma conta cadastrada. pra resolver isso, criei um método de validação dentro da classe Cliente pra ele mesmo checar se a lista de contas não tá vazia. preferi amarrar essa verificação no fluxo do menu principal, só salvando o cliente no sistema depois que a conta inicial for criada. isso deixou o código limpo e o fluxo mais fácil de usar.
