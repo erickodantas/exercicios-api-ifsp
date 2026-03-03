@@ -27,7 +27,7 @@ public class Pedido {
 
     public void mostrarFatura() {
         System.out.println("=================================");
-        System.out.println("NOTA FISCAL - QUASE TRÊS LANCHES");
+        System.out.println("NOTA FISCAL - QUASE TRES LANCHES");
         System.out.println("Cliente: " + nomeCliente);
         System.out.println("---------------------------------");
         
@@ -36,7 +36,7 @@ public class Pedido {
         }
         
         System.out.println("---------------------------------");
-        System.out.printf("Taxa de serviço: R$ %.2f\n", taxaServico);
+        System.out.printf("Taxa de servico: R$ %.2f\n", taxaServico);
         System.out.printf("TOTAL A PAGAR: R$ %.2f\n", calcularTotal());
         System.out.println("=================================");
     }
@@ -49,8 +49,8 @@ public class Pedido {
             System.out.printf("Troco do Cliente: R$ %.2f\n", troco);
             return troco;
         } else {
-            System.out.println("\nValor recebido é insuficiente");
-            return 0.0;
+            System.out.println("\nvalor recebido e insuficiente pra fechar a conta!");
+            return -1.0; 
         }
     }
 }

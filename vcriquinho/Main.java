@@ -14,12 +14,12 @@ public class Main {
         int opcao = -1;
 
         while (opcao != 0) {
-            System.out.println("\n-Sistema VcRiquinho-");
-            System.out.println("1. Gerenciar produtos de investimento");
-            System.out.println("2. Gerenciar clientes e contas");
-            System.out.println("3. Simular rendimentos");
-            System.out.println("0. Sair");
-            System.out.print("Sua escolha: ");
+            System.out.println("\nsistema vcriquinho");
+            System.out.println("1. gerenciar produtos de investimento");
+            System.out.println("2. gerenciar clientes e contas");
+            System.out.println("3. simular rendimentos");
+            System.out.println("0. sair");
+            System.out.print("sua escolha: ");
             
             opcao = scanner.nextInt();
             scanner.nextLine();
@@ -35,130 +35,130 @@ public class Main {
                     menuSimulacao();
                     break;
                 case 0:
-                    System.out.println("Fechando o sistema...");
+                    System.out.println("fechando o sistema");
                     break;
                 default:
-                    System.out.println("Opção errada, tente de novo.");
+                    System.out.println("opção errada tente novamente");
             }
         }
     }
 
     private static void menuProdutos() {
-        System.out.println("\n-Produtos de investimento-");
-        System.out.println("1. Cadastrar produto");
-        System.out.println("2. Listar produtos");
-        System.out.println("3. Atualizar produto");
-        System.out.println("4. Excluir produto");
-        System.out.print("Sua escolha: ");
+        System.out.println("\nprodutos de investimento");
+        System.out.println("1. cadastrar produto");
+        System.out.println("2. listar produtos");
+        System.out.println("3. atualizar produto");
+        System.out.println("4. excluir produto");
+        System.out.print("sua escolha: ");
         int op = scanner.nextInt();
         scanner.nextLine();
 
         switch (op) {
             case 1:
-                System.out.println("Tipo de produto: 1 - Renda fixa | 2 - Renda variável");
+                System.out.println("tipo de produto: 1 - renda fixa | 2 - renda variável");
                 int tipo = scanner.nextInt();
                 scanner.nextLine();
 
-                System.out.print("Nome: ");
+                System.out.print("nome: ");
                 String nome = scanner.nextLine();
-                System.out.print("Descrição: ");
+                System.out.print("descrição: ");
                 String descricao = scanner.nextLine();
 
                 if (tipo == 1) {
-                    System.out.print("Rendimento mensal fixo (ex: 0.01 pra 1%): ");
+                    System.out.print("rendimento mensal fixo (ex: 0.01 para 1%): ");
                     double rendimento = scanner.nextDouble();
-                    System.out.print("Período de carência (em dias): ");
+                    System.out.print("período de carência (em dias): ");
                     int carencia = scanner.nextInt();
                     produtosCadastrados.add(new RendaFixa(nome, descricao, rendimento, carencia));
-                    System.out.println("Produto de renda fixa cadastrado");
+                    System.out.println("produto de renda fixa cadastrado");
                 } else if (tipo == 2) {
-                    System.out.print("Rendimento mensal esperado (ex: 0.02 pra 2%): ");
+                    System.out.print("rendimento mensal esperado (ex: 0.02 para 2%): ");
                     double rendimento = scanner.nextDouble();
                     produtosCadastrados.add(new RendaVariavel(nome, descricao, rendimento));
-                    System.out.println("Produto de renda variável cadastrado");
+                    System.out.println("produto de renda variável cadastrado");
                 }
                 break;
 
             case 2:
-                System.out.println("\n-Lista de produtos-");
-                if (produtosCadastrados.isEmpty()) System.out.println("Nenhum produto cadastrado ainda");
+                System.out.println("\nlista de produtos");
+                if (produtosCadastrados.isEmpty()) System.out.println("nenhum produto cadastrado ainda");
                 for (int i = 0; i < produtosCadastrados.size(); i++) {
-                    System.out.println(i + " - " + produtosCadastrados.get(i).getNome());
+                    System.out.println(i + " - " + produtosCadastrados.get(i).getNome().toLowerCase());
                 }
                 break;
 
             case 3:
-                System.out.print("Qual o indice do produto que quer atualizar? ");
+                System.out.print("qual o índice do produto que quer atualizar? ");
                 int indexAtualizar = scanner.nextInt();
                 scanner.nextLine();
                 if (indexAtualizar >= 0 && indexAtualizar < produtosCadastrados.size()) {
-                    System.out.print("Novo nome: ");
+                    System.out.print("novo nome: ");
                     produtosCadastrados.get(indexAtualizar).setNome(scanner.nextLine());
-                    System.out.print("Nova descrição: ");
+                    System.out.print("nova descrição: ");
                     produtosCadastrados.get(indexAtualizar).setDescricao(scanner.nextLine());
-                    System.out.println("Produto atualizado.");
+                    System.out.println("produto atualizado");
                 } else {
-                    System.out.println("Indice errado.");
+                    System.out.println("índice errado");
                 }
                 break;
 
             case 4:
-                System.out.print("Qual o índice do produto pra excluir? ");
+                System.out.print("qual o índice do produto para excluir? ");
                 int indexExcluir = scanner.nextInt();
                 if (indexExcluir >= 0 && indexExcluir < produtosCadastrados.size()) {
                     produtosCadastrados.remove(indexExcluir);
-                    System.out.println("Produto apagado");
+                    System.out.println("produto apagado");
                 } else {
-                    System.out.println("Índice errado");
+                    System.out.println("índice errado");
                 }
                 break;
 
             default:
-                System.out.println("Opção errada");
+                System.out.println("opção errada");
         }
     }
 
     private static void menuClientes() {
-        System.out.println("\n-Clientes e contas-");
-        System.out.println("1. Cadastrar cliente");
-        System.out.println("2. Listar clientes");
-        System.out.println("3. Atualizar cliente (nome e e-mail)");
-        System.out.println("4. Excluir cliente");
-        System.out.println("5. Adicionar conta pra um cliente que ja existe");
-        System.out.print("Sua escolha: ");
+        System.out.println("\nclientes e contas");
+        System.out.println("1. cadastrar cliente");
+        System.out.println("2. listar clientes");
+        System.out.println("3. atualizar cliente (nome e e-mail)");
+        System.out.println("4. excluir cliente");
+        System.out.println("5. adicionar conta para um cliente que já existe");
+        System.out.print("sua escolha: ");
         int op = scanner.nextInt();
         scanner.nextLine();
 
         switch (op) {
 	        case 1:
-	            System.out.println("Tipo de cliente: 1 - PF | 2 - PJ");
+	            System.out.println("tipo de cliente: 1 - pf | 2 - pj");
 	            int tipoCliente = scanner.nextInt();
 	            scanner.nextLine();
 	
-	            System.out.print("Nome: ");
+	            System.out.print("nome: ");
 	            String nomeCli = scanner.nextLine();
-	            System.out.print("E-mail: ");
+	            System.out.print("e-mail: ");
 	            String emailCli = scanner.nextLine();
 	            
 	            Cliente novoCliente = null;
 	            if (tipoCliente == 1) {
-	                System.out.print("CPF: ");
+	                System.out.print("cpf: ");
 	                String cpf = scanner.nextLine();
 	                novoCliente = new PessoaFisica(nomeCli, emailCli, cpf);
 	            } else if (tipoCliente == 2) {
-	                System.out.print("CNPJ: ");
+	                System.out.print("cnpj: ");
 	                String cnpj = scanner.nextLine();
 	                novoCliente = new PessoaJuridica(nomeCli, emailCli, cnpj);
 	            } else {
-	                System.out.println("Tipo errado, cancelando");
+	                System.out.println("tipo errado cancelando");
 	                break;
 	            }
 	
-	            System.out.println("\nVamos criar a conta inicial de " + novoCliente.getNome());
-	            System.out.println("Tipo de conta: 1 - Corrente | 2 - CDI | 3 - Investimento automatico");
+	            System.out.println("\nvamos criar a conta inicial de " + novoCliente.getNome().toLowerCase());
+	            System.out.println("tipo de conta: 1 - corrente | 2 - cdi | 3 - investimento automático");
 	            int tipoConta = scanner.nextInt();
 	            
-	            System.out.print("Saldo inicial: R$ ");
+	            System.out.print("saldo inicial: r$ ");
 	            double saldoInicial = scanner.nextDouble();
 	            scanner.nextLine();
 	
@@ -172,63 +172,63 @@ public class Main {
 	                
 	                if (novoCliente.possuiContaCadastrada()) {
 	                    clientesCadastrados.add(novoCliente);
-	                    System.out.println("Cliente e conta criados");
+	                    System.out.println("cliente e conta criados");
 	                }
 	            } else {
-	                System.out.println("Erro na hora de criar a conta inicial. O cliente não foi salvo");
+	                System.out.println("erro na hora de criar a conta inicial o cliente não foi salvo");
 	            }
 	            break;
 
             case 2:
-                System.out.println("\n-Lista de clientes-");
-                if (clientesCadastrados.isEmpty()) System.out.println("Sem clientes cadastrados");
+                System.out.println("\nlista de clientes");
+                if (clientesCadastrados.isEmpty()) System.out.println("sem clientes cadastrados");
                 for (int i = 0; i < clientesCadastrados.size(); i++) {
-                    System.out.println(i + " - " + clientesCadastrados.get(i).getNome() + 
-                                       " (Contas: " + clientesCadastrados.get(i).getContas().size() + ")");
+                    System.out.println(i + " - " + clientesCadastrados.get(i).getNome().toLowerCase() + 
+                                       " (contas: " + clientesCadastrados.get(i).getContas().size() + ")");
                 }
                 break;
 
             case 3:
-                System.out.print("Qual o índice do cliente pra atualizar? ");
+                System.out.print("qual o índice do cliente para atualizar? ");
                 int indexAtualizar = scanner.nextInt();
                 scanner.nextLine();
                 if (indexAtualizar >= 0 && indexAtualizar < clientesCadastrados.size()) {
-                    System.out.print("Novo nome: ");
+                    System.out.print("novo nome: ");
                     clientesCadastrados.get(indexAtualizar).setNome(scanner.nextLine());
-                    System.out.print("Novo e-mail: ");
+                    System.out.print("novo e-mail: ");
                     clientesCadastrados.get(indexAtualizar).setEmail(scanner.nextLine());
-                    System.out.println("Cliente atualizado");
+                    System.out.println("cliente atualizado");
                 } else {
-                    System.out.println("Indice errado.");
+                    System.out.println("índice errado");
                 }
                 break;
 
             case 4:
-                System.out.print("Qual o indice do cliente pra excluir? ");
+                System.out.print("qual o índice do cliente para excluir? ");
                 int indexExcluir = scanner.nextInt();
                 if (indexExcluir >= 0 && indexExcluir < clientesCadastrados.size()) {
                     clientesCadastrados.remove(indexExcluir);
-                    System.out.println("Cliente apagado");
+                    System.out.println("cliente apagado");
                 } else {
-                    System.out.println("Indice errado");
+                    System.out.println("índice errado");
                 }
                 break;
 
             case 5:
                 if (clientesCadastrados.isEmpty()) {
-                    System.out.println("Não tem cliente cadastrado no sistema");
+                    System.out.println("não tem cliente cadastrado no sistema");
                     break;
                 }
-                System.out.print("Indice do cliente pra receber a conta nova: ");
+                System.out.print("índice do cliente para receber a conta nova: ");
                 int idCli = scanner.nextInt();
                 if (idCli < 0 || idCli >= clientesCadastrados.size()) {
-                    System.out.println("Cliente errado");
+                    System.out.println("cliente errado");
                     break;
                 }
                 
-                System.out.println("Tipo de conta: 1 - Corrente | 2 - CDI | 3 - Investimento automatico");
+                System.out.println("tipo de conta: 1 - corrente | 2 - cdi | 3 - investimento automático");
                 int tipoNovaConta = scanner.nextInt();
-                System.out.print("Saldo inicial: ");
+                System.out.print("saldo inicial: r$ ");
                 double saldoNovaConta = scanner.nextDouble();
                 scanner.nextLine();
 
@@ -239,55 +239,55 @@ public class Main {
 
                 if (novaConta != null) {
                     clientesCadastrados.get(idCli).adicionarConta(novaConta);
-                    System.out.println("Conta nova vinculada ao cliente");
+                    System.out.println("conta nova vinculada ao cliente");
                 } else {
-                    System.out.println("Tipo de conta errado");
+                    System.out.println("tipo de conta errado");
                 }
                 break;
 
             default:
-                System.out.println("Opção errada");
+                System.out.println("opção errada");
         }
     }
 
     private static void menuSimulacao() {
-        System.out.println("\n-Simulação de rendimentos-");
+        System.out.println("\nsimulação de rendimentos");
         if (clientesCadastrados.isEmpty()) {
-            System.out.println("Precisa cadastrar um cliente antes");
+            System.out.println("precisa cadastrar um cliente antes");
             return;
         }
 
-        System.out.println("Escolha o cliente:");
+        System.out.println("escolha o cliente:");
         for (int i = 0; i < clientesCadastrados.size(); i++) {
-            System.out.println(i + " - " + clientesCadastrados.get(i).getNome());
+            System.out.println(i + " - " + clientesCadastrados.get(i).getNome().toLowerCase());
         }
-        System.out.print("Índice do cliente: ");
+        System.out.print("índice do cliente: ");
         int indexCli = scanner.nextInt();
         
         if (indexCli < 0 || indexCli >= clientesCadastrados.size()) {
-            System.out.println("Cliente errado.");
+            System.out.println("cliente errado");
             return;
         }
         Cliente clienteSelecionado = clientesCadastrados.get(indexCli);
 
-        System.out.println("Escolha a conta de " + clienteSelecionado.getNome() + ":");
+        System.out.println("escolha a conta de " + clienteSelecionado.getNome().toLowerCase() + ":");
         List<Conta> contasCliente = clienteSelecionado.getContas();
         for (int i = 0; i < contasCliente.size(); i++) {
-            String tipoDaConta = contasCliente.get(i).getClass().getSimpleName();
-            System.out.println(i + " - Tipo: " + tipoDaConta + " | Saldo: R$ " + contasCliente.get(i).getSaldo());
+            String tipoDaConta = contasCliente.get(i).getClass().getSimpleName().toLowerCase();
+            System.out.println(i + " - tipo: " + tipoDaConta + " | saldo: r$ " + contasCliente.get(i).getSaldo());
         }
-        System.out.print("Índice da conta: ");
+        System.out.print("índice da conta: ");
         int indexConta = scanner.nextInt();
 
         if (indexConta < 0 || indexConta >= contasCliente.size()) {
-            System.out.println("Conta errada");
+            System.out.println("conta errada");
             return;
         }
         Conta contaSelecionada = contasCliente.get(indexConta);
 
-        System.out.println("Qual o periodo da simulacao?");
+        System.out.println("qual o período da simulação?");
         System.out.println("1. 30 dias\n2. 60 dias\n3. 90 dias\n4. 180 dias");
-        System.out.print("Sua escolha: ");
+        System.out.print("sua escolha: ");
         int opDias = scanner.nextInt();
 
         int dias = 0;
@@ -296,14 +296,14 @@ public class Main {
         else if (opDias == 3) dias = 90;
         else if (opDias == 4) dias = 180;
         else {
-            System.out.println("Periodo errado");
+            System.out.println("período errado");
             return;
         }
 
-        System.out.println("\nSimulando pra " + dias + " dias...");
+        System.out.println("\nsimulando para " + dias + " dias");
         double rendimentoLiquido = contaSelecionada.simularRendimento(dias, clienteSelecionado);
         
-        System.out.printf("Rendimento liquido (ja tirando as taxas): R$ %.2f\n", rendimentoLiquido);
-        System.out.printf("Saldo final previsto: R$ %.2f\n", (contaSelecionada.getSaldo() + rendimentoLiquido));
+        System.out.printf("rendimento líquido (já tirando as taxas): r$ %.2f\n", rendimentoLiquido);
+        System.out.printf("saldo final previsto: r$ %.2f\n", (contaSelecionada.getSaldo() + rendimentoLiquido));
     }
 }
